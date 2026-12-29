@@ -17,7 +17,7 @@ import Adventures from './pages/Adventures';
 const STYLE = `
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Fraunces:ital,opsz,wght@0,9..144,350;1,9..144,350&display=swap');
 
-body{margin:0}
+body{margin:0;background:#0e0713}
 :root{color-scheme:dark}
 
 .aurae-world{--edge:clamp(1.5rem,4.5vw,6rem);--ink:#f7ecef;--soft:#cdb6c6;--lilac:#e5c3ec;
@@ -65,6 +65,8 @@ body{margin:0}
 .aurae-world .hb-card{border:0;border-top:1px solid rgba(229,195,236,.5);border-radius:0;background:rgba(24,8,24,.6)}
 .aurae-world .hb-card h2{font-family:var(--serif);font-weight:350}
 
+@keyframes hb-out{to{opacity:0;visibility:hidden}}
+
 /* Phones: words on top, flower underneath */
 @media(max-width:819px){
   .aurae-world{min-height:max(100svh,50rem)}
@@ -78,7 +80,10 @@ body{margin:0}
   .aurae-world .world-cta{pointer-events:auto}
   /* Only the 3D flower moves down; the night sky still fills the screen */
   .aurae-world .hb>div:not(.hb-sky):not(.hb-panel){position:absolute!important;left:0;
-    top:26rem!important;height:calc(100% - 30rem)!important}
+    top:22rem!important;height:calc(100% - 26rem)!important}
+  /* The message fades out so it never hides the blooming bud */
+  .aurae-world .hb-card{padding:.8rem 1rem;
+    animation:hb-in .6s ease both,hb-out .8s ease 3s forwards}
   .aurae-world .hb-moon{left:50%;top:70%}
   .aurae-world .hb-panel{left:1rem;right:1rem;bottom:1rem}
 }
