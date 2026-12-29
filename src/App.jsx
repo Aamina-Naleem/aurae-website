@@ -65,18 +65,21 @@ body{margin:0}
 .aurae-world .hb-card{border:0;border-top:1px solid rgba(229,195,236,.5);border-radius:0;background:rgba(24,8,24,.6)}
 .aurae-world .hb-card h2{font-family:var(--serif);font-weight:350}
 
+/* Phones: words on top, flower underneath */
 @media(max-width:819px){
+  .aurae-world{min-height:max(100svh,50rem)}
   .aurae-world .world-nav{top:1.25rem}
   .aurae-world .world-logo{font-size:1.4rem}
   .aurae-world .nav-signin{padding:.55rem 1.1rem}
   .aurae-world .world-caption{display:none}
-  /* Taps pass through the text to the flower; only the button catches them */
-  .aurae-world .world-hero{top:10rem;right:var(--edge);transform:none;pointer-events:none;
-    text-shadow:0 2px 12px rgba(14,7,19,.95)}
-  .aurae-world .world-cta{pointer-events:auto;text-shadow:none}
-  /* Soft shade behind the words so they stay readable over the flower */
-  .aurae-world .world-background::after{content:'';position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(90deg,rgba(14,7,19,.6),rgba(14,7,19,.15))}
+  .aurae-world .world-hero{top:7rem;right:var(--edge);transform:none;pointer-events:none}
+  .aurae-world .world-hero h1{font-size:2.4rem}
+  .aurae-world .world-description{font-size:.95rem;line-height:1.6;margin:1rem 0 1.25rem}
+  .aurae-world .world-cta{pointer-events:auto}
+  /* Only the 3D flower moves down; the night sky still fills the screen */
+  .aurae-world .hb>div:not(.hb-sky):not(.hb-panel){position:absolute!important;left:0;
+    top:26rem!important;height:calc(100% - 30rem)!important}
+  .aurae-world .hb-moon{left:50%;top:70%}
   .aurae-world .hb-panel{left:1rem;right:1rem;bottom:1rem}
 }
 `;
