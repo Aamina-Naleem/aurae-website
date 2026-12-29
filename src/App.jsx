@@ -18,6 +18,7 @@ const STYLE = `
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Fraunces:ital,opsz,wght@0,9..144,350;1,9..144,350&display=swap');
 
 body{margin:0}
+:root{color-scheme:dark}
 
 .aurae-world{--edge:clamp(1.5rem,4.5vw,6rem);--ink:#f7ecef;--soft:#cdb6c6;--lilac:#e5c3ec;
   --serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
@@ -69,7 +70,13 @@ body{margin:0}
   .aurae-world .world-logo{font-size:1.4rem}
   .aurae-world .nav-signin{padding:.55rem 1.1rem}
   .aurae-world .world-caption{display:none}
-  .aurae-world .world-hero{top:10rem;right:var(--edge);transform:none}
+  /* Taps pass through the text to the flower; only the button catches them */
+  .aurae-world .world-hero{top:10rem;right:var(--edge);transform:none;pointer-events:none;
+    text-shadow:0 2px 12px rgba(14,7,19,.95)}
+  .aurae-world .world-cta{pointer-events:auto;text-shadow:none}
+  /* Soft shade behind the words so they stay readable over the flower */
+  .aurae-world .world-background::after{content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(14,7,19,.6),rgba(14,7,19,.15))}
   .aurae-world .hb-panel{left:1rem;right:1rem;bottom:1rem}
 }
 `;
