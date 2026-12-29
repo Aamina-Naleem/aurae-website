@@ -1,0 +1,124 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.aurae-world {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #17172c;
+  color: white;
+}
+
+.world-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.world-background canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.world-nav,
+.world-hero,
+.world-caption {
+  position: relative;
+  z-index: 2;
+}
+
+.world-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 6%;
+}
+
+.world-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  letter-spacing: 5px;
+}
+
+.world-logo span {
+  color: #e5b8ed;
+}
+
+.world-links {
+  display: flex;
+  gap: 36px;
+  font-size: 13px;
+  color: #e2d8eb;
+}
+
+.enter-button {
+  padding: 12px 22px;
+  border: 1px solid #d8b9e5;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+.world-hero {
+  margin: 12vh 0 0 9%;
+  max-width: 580px;
+}
+
+.world-eyebrow,
+.world-caption {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #d9b9e7;
+}
+
+.world-hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  font-weight: 400;
+}
+
+.world-hero h1 span {
+  color: #e6c4ed;
+  font-style: italic;
+}
+
+.world-description {
+  max-width: 400px;
+  color: #ded5e6;
+  line-height: 1.8;
+}
+
+.world-cta {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 15px 24px;
+  border-radius: 30px;
+  background: #e8d3e9;
+  color: #30253d;
+}
+
+.world-caption {
+  position: absolute;
+  bottom: 28px;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 700px) {
+  .world-links {
+    display: none;
+  }
+
+  .world-hero {
+    margin: 15vh 7% 0;
+  }
+}
+

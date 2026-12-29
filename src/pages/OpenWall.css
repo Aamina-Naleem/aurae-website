@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Courier+Prime&family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,350;1,9..144,350&display=swap');
+
+.open-wall { min-height: 100vh; overflow-x: clip; padding: 0 clamp(1.25rem, 6vw, 7rem) 4rem; color: #f8edf0; font-family: 'DM Sans', sans-serif; line-height: 1.7;
+  background: radial-gradient(ellipse 70% 30% at 80% 5%, #4a1540, transparent), #16081a; }
+.open-wall h1, .open-wall h2 { font-family: 'Fraunces', serif; font-weight: 350; color: inherit; line-height: 1.1; margin: 0; }
+.open-wall a { color: inherit; }
+.open-wall button { font: inherit; cursor: pointer; color: inherit; background: none; border: 1px solid rgba(246,223,228,.25); border-radius: 99px; padding: .35rem 1rem; }
+.open-wall button:disabled { opacity: .5; }
+.open-wall :focus-visible { outline: 2px solid #ffc46b; outline-offset: 3px; }
+
+.wall-nav { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; }
+.wall-nav a { text-decoration: none; }
+.open-wall .wall-logo { font: 350 1.5rem 'Fraunces', serif; letter-spacing: .3em; }
+.wall-logo b { font-weight: inherit; color: #e8385f; text-shadow: 0 0 12px #ff566e; }
+.wall-intro { text-align: center; padding: 1rem 0 2.5rem; }
+.wall-intro > span { font: italic 350 1.1rem 'Fraunces', serif; color: #ffc46b; }
+.wall-intro h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); margin: 1rem auto 1.5rem; }
+.wall-intro em { color: #e5c3ec; }
+.wall-intro p { max-width: 32rem; margin: 0 auto; color: #cfb5c4; }
+
+/* paper notes with a hibiscus pin */
+.wall-note { position: relative; box-sizing: border-box; padding: 2.75rem 1.6rem 1rem; color: #32132a; border-radius: 3px 3px 22px 3px; box-shadow: 0 0 28px rgba(232,56,95,.28), 0 16px 30px rgba(0,0,0,.4); text-align: left; }
+.wall-note p { font-size: 1.15rem; margin: 0 0 1.25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wall-note footer { display: flex; gap: .75rem; align-items: center; border-top: 1px solid rgba(50,19,42,.18); padding-top: .7rem; font-size: .8rem; }
+.wall-note footer span:first-child { margin-right: auto; }
+.open-wall .wall-note button { border: 0; padding: .2rem; }
+.wall-pin { position: absolute; width: 58px; height: 58px; top: -26px; left: calc(50% - 29px); filter: drop-shadow(0 5px 5px rgba(0,0,0,.4)); }
+
+.wall-desk { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; margin: 0; }
+.wall-writing textarea { width: 100%; box-sizing: border-box; background: none; border: 0; resize: vertical; color: inherit; font-size: 1.3rem; line-height: 1.7; }
+.wall-choices fieldset { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; padding: 0; margin: 1.25rem 0; }
+.wall-choices legend { margin-bottom: .5rem; color: #cfb5c4; }
+.open-wall button[aria-pressed='true'] { border-color: #ffc46b; box-shadow: 0 0 14px rgba(255,196,107,.45); }
+.open-wall .wall-swatch { width: 36px; height: 36px; padding: 0; }
+.open-wall .wall-send { background: #f8edf0; color: #35102f; font-weight: 500; padding: .9rem 2rem; }
+.wall-care { border-left: 3px solid #ffc46b; padding-left: 1rem; }
+
+/* the lamplit room */
+.wall-room { position: relative; display: flex; flex-direction: column; min-height: 640px; border-radius: 24px; overflow: hidden;
+  background: radial-gradient(ellipse 65% 55% at 85% 45%, rgba(255,170,100,.42), transparent), radial-gradient(ellipse 70% 60% at 25% 20%, rgba(232,56,95,.35), transparent), linear-gradient(#4b1c43, #2a0e2a);
+  box-shadow: 0 0 80px rgba(232,56,95,.28), inset 0 0 120px rgba(10,2,12,.75); }
+.wall-lights { display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 2%; height: 64px; box-sizing: border-box; }
+.wall-lights i { width: 7px; height: 9px; border-radius: 50%; background: #ffe0a3; box-shadow: 0 0 10px 4px rgba(255,190,90,.65); animation: wall-twinkle 3.5s ease-in-out infinite; }
+@keyframes wall-twinkle { 50% { opacity: .45; } }
+/* framed pinboard */
+.wall-scroll { overflow-x: auto; margin: 0 clamp(.75rem, 3vw, 2.5rem) 1.5rem; border: 14px solid #6b3a32; border-radius: 10px; box-shadow: 0 0 0 2px #c58a62, 0 24px 45px rgba(0,0,0,.55); }
+.wall-cork { position: relative; min-width: 720px; height: 620px; background: radial-gradient(rgba(255,220,200,.09) 1px, transparent 1.5px) 0 0 / 9px 9px, radial-gradient(ellipse at 50% 0, rgba(255,180,120,.28), transparent 65%), #43183a; box-shadow: inset 0 0 70px rgba(10,2,12,.7); }
+.wall-cork.is-placing { cursor: crosshair; outline: 2px dashed #ffc46b; outline-offset: -10px; }
+.open-wall .wall-small { position: absolute; width: 8rem; height: 8rem; border: 0; border-radius: 2px 2px 12px 2px; padding: 1.35rem .65rem .6rem; color: #32132a; font-size: .8rem; line-height: 1.35; text-align: left; box-shadow: 0 8px 14px rgba(0,0,0,.45); rotate: -2deg; transition: rotate .3s, scale .3s; }
+.wall-small > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; overflow-wrap: anywhere; }
+.wall-small .wall-pin { width: 32px; height: 32px; top: -14px; left: calc(50% - 16px); }
+.wall-small:nth-child(even) { rotate: 2deg; }
+.open-wall .wall-small:hover { rotate: 0deg; scale: 1.08; z-index: 2; }
+.open-wall .wall-new { z-index: 3; pointer-events: none; box-shadow: 0 0 28px 6px rgba(255,196,107,.7); }
+.wall-none { position: absolute; inset: 45% 1rem auto; text-align: center; }
+.wall-placing { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+.wall-placing p { width: 100%; margin: 0; text-align: center; color: #ffc46b; }
+
+.wall-desktop { display: flex; align-items: flex-end; gap: 1.25rem; justify-content: flex-end; padding: 0 6%; height: 74px; border-bottom: 18px solid #5a2c2c; }
+.wall-books { margin-right: auto; }
+.wall-books i { display: block; width: 110px; height: 14px; background: #a3173d; border-radius: 3px; }
+.wall-books i:nth-child(2) { width: 94px; margin-left: 8px; background: #d9a86c; }
+.wall-books i:nth-child(1) { width: 80px; margin-left: 16px; background: #46624f; }
+.wall-candle { position: relative; width: 24px; height: 44px; background: linear-gradient(90deg, #d9b99a, #fff0d8, #d9b99a); border-radius: 4px 4px 0 0; }
+.wall-candle::before { content: ''; position: absolute; bottom: 100%; left: 8px; width: 8px; height: 16px; border-radius: 50% 50% 45% 45%; background: #ffd27a; box-shadow: 0 0 24px 12px rgba(255,160,60,.5); animation: wall-twinkle 1.6s ease-in-out infinite; }
+.wall-short { height: 28px; }
+
+.wall-filters, .wall-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2rem; }
+.wall-actions { margin-top: 1.25rem; }
+.wall-status { text-align: center; color: #ffc46b; min-height: 1.7em; }
+
+.wall-sheet { width: min(62rem, 94vw); max-height: 92vh; box-sizing: border-box; padding: 3.5rem clamp(1rem, 4vw, 3rem) 2rem; color: #f8edf0; background: #2a0e2c; border: 1px solid rgba(255,140,170,.35); border-radius: 24px; box-shadow: 0 0 80px rgba(232,56,95,.35); }
+.wall-sheet::backdrop { background: rgba(12,3,14,.75); backdrop-filter: blur(6px); }
+.wall-sheet:has(.wall-big) { width: min(30rem, 94vw); }
+.open-wall .wall-close { position: absolute; top: .75rem; right: 1rem; border: 0; font-size: 1.8rem; line-height: 1; }
+.wall-big p { font-size: 1.6rem; }
+.wall-end { text-align: center; font: italic 350 1.2rem 'Fraunces', serif; margin: 3rem 0 0; }
+
+@media (max-width: 800px) { .wall-desk { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .wall-lights i, .wall-candle::before { animation: none; } .open-wall .wall-small { transition: none; } }
+
+/* hibiscus garden behind the page */
+.open-wall { isolation: isolate; }
+.open-wall .dc-garden { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .55; }
+.wall-intro h1, .wall-intro p, .wall-end { text-shadow: 0 2px 18px rgba(22,8,26,.95); }
+@media (max-width: 900px) { .open-wall .dc-garden { opacity: .35; } }

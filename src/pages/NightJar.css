@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat&family=Fraunces:ital,wght@0,300;1,300&display=swap');
+.nj { position: relative; min-height: 100vh; overflow-x: clip; padding: 20px 16px 60px; text-align: center; color: #f6eaee; font-family: 'DM Sans', sans-serif; background: linear-gradient(90deg, #17081a, #3b1237); }
+.nj.dawn { background: linear-gradient(#2b1a45, #7a3f60); }
+.nj.day { background: linear-gradient(#3d2458, #6a2f5c); }
+.nj.dusk { background: linear-gradient(#24123c, #70304a); }
+.nj .dc-garden { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.nj > :not(.dc-garden) { position: relative; z-index: 1; }
+.nj-nav { display: flex; justify-content: space-between; }
+.nj-nav a { color: #f6eaee; text-decoration: none; margin-left: 18px; font-size: 14px; }
+.nj-nav > a { margin: 0; letter-spacing: 5px; }
+.nj h1 { margin: 26px 0 0; font: 300 56px 'Fraunces', serif; }
+.nj h1 em { color: #f2cf7a; }
+.nj h2, .nj h3 { font-family: 'Fraunces', serif; font-weight: 300; }
+.nj button { margin: 6px; padding: 11px 20px; border: 1px solid #e7c06e66; border-radius: 999px; background: #1f0a24cc; color: #f8ecd0; font: inherit; cursor: pointer; }
+.nj button[aria-pressed="true"], .nj button.nj-main { border-color: #f2cf7a; background: linear-gradient(135deg, #e9c46a, #b98a2e); color: #2a1020; }
+.nj-card { max-width: 660px; margin: 20px auto; padding: 24px; border: 1px solid #e7c06e44; border-radius: 30px; background: #170a20e6; box-shadow: 0 0 70px #e9b94a1f, 0 24px 60px #0008; }
+.nj-stage { height: 430px; cursor: pointer; background: radial-gradient(ellipse at 50% 60%, #f2b84b30, transparent 60%); }
+.nj textarea { width: 100%; box-sizing: border-box; padding: 14px; border: 1px solid #e7c06e66; border-radius: 16px; background: #ffffff0a; color: #fff; font: 22px 'Caveat', cursive; }
+.nj-line { font: 26px/1.4 'Caveat', cursive; overflow-wrap: anywhere; }
+.nj-small { font-size: 12px; opacity: .75; }
+.nj button.nj-chip { padding: 7px 14px; font-size: 12px; }
+.nj-chip i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #ffe6a3; box-shadow: 0 0 10px 3px #ffbf45; }
+.nj details { margin: 16px 0; }
+.nj-help { padding: 16px; border: 1px solid #f2cf96; border-radius: 16px; background: #2a0d24; }
+.nj-help a { color: #ffd384; }
+.nj-modal { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: #0b0410dd; }
+.nj-modal article { max-width: 430px; max-height: 90vh; overflow: auto; padding: 36px 28px; border-radius: 6px; background: #fbf3e1; color: #46303a; box-shadow: 0 0 80px #f2b84b88; }
+.nj-modal article p { font: 27px/1.45 'Caveat', cursive; }
+.nj .nj-modal button { background: #4a2138; }
+.nj-pond { display: block; width: 100%; aspect-ratio: 1; margin: 12px 0; border-radius: 22px; background: radial-gradient(circle at 50% 45%, #2b2458, #0c0a1e); user-select: none; }
+.nj-meadow { touch-action: none; background: linear-gradient(#0e0e2a, #2c1740 65%, #14251d); }
+.nj-pond line { stroke: #ffffff30; stroke-width: .6; stroke-dasharray: 1.5 1.5; }
+.nj-pond line.done { stroke: #ffd36b; stroke-width: 1; stroke-dasharray: none; filter: drop-shadow(0 0 1.5px #ffbf45); }
+.nj-pond g[role="button"] { cursor: pointer; }
+.nj-gold { fill: #ffe6a3; filter: drop-shadow(0 0 2.5px #ffbf45); }
+
+.nj-panel { margin: 18px 0; padding: 16px; border: 1px solid #e7c06e33; border-radius: 22px; background: #ffffff08; }
+.nj input:not([type="checkbox"]), .nj select { margin: 6px; padding: 10px 14px; border: 1px solid #e7c06e66; border-radius: 12px; background: #1f0a24; color: #fff; font: inherit; }
+.nj button:disabled { opacity: .5; }
+.nj-chip i { background: #ffc85a; }
+.nj-burn { min-height: 110px; padding: 14px; font: 24px/1.5 'Caveat', cursive; }
+.nj-burn span { display: inline-block; white-space: pre; animation: ember 2.4s ease-in forwards; }
+@keyframes ember { 35% { color: #ffb347; text-shadow: 0 0 12px #ff7a30; } to { translate: 10px -70px; rotate: 18deg; opacity: 0; filter: blur(5px); color: #ff5c4d; } }
+.nj-bouquet { width: 100%; max-width: 380px; }
+.nj .nj-moon-card { display: grid; place-items: center; width: 210px; min-height: 130px; margin: 8px auto; padding: 16px; box-sizing: border-box; border: 2px solid #e7c06e; border-radius: 18px; background: linear-gradient(160deg, #2b1a4a, #4a1838); font: 24px/1.3 'Caveat', cursive; }
+.nj summary { cursor: pointer; padding: 10px; }
+
+.nj-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; }
+.nj-release { border-color: #f2cf7a; }
+.nj-release .nj-row { gap: 6px; }
+.nj .nj-bouquet { max-width: 100%; height: 380px; }
+.nj .nj-bouquet { max-width: 420px; height: 300px; margin: 0 auto; }

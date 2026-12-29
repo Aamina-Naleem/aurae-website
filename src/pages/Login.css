@@ -1,0 +1,4 @@
+/* Same look as the Register page */
+@import './Register.css';
+
+.ar-register form button.al-forgot{align-self:flex-end;width:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;color:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer}

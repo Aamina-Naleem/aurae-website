@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat&family=Fraunces:wght@300;400&display=swap');
+.bloom-page { position: relative; min-height: 100vh; overflow-x: clip; padding: 20px 6% 60px; text-align: center; color: #f6eaee; font-family: 'DM Sans', sans-serif; background: linear-gradient(90deg, #240d22, #3b1237); }
+.bloom-page .dc-garden { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.bloom-page > :not(.dc-garden):not(.bloom-modal) { position: relative; z-index: 1; }
+.bloom-nav { display: flex; justify-content: space-between; align-items: center; }
+.bloom-nav a { color: #f6eaee; text-decoration: none; margin-left: 24px; font-size: 14px; }
+.bloom-nav .bloom-home { margin: 0; font: 20px 'Fraunces', serif; letter-spacing: 5px; }
+.bloom-page h1 { margin: 24px 0 0; font: 300 52px 'Fraunces', serif; }
+.bloom-main { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; max-width: 1100px; margin: 0 auto; }
+.bloom-stage { position: relative; height: min(70vh, 600px); min-width: 0; touch-action: pan-y; cursor: grab; }
+.bloom-drop { position: absolute; top: 0; left: calc(50% - 12px); width: 24px; height: 24px; border-radius: 0 50% 50% 50%; background: radial-gradient(circle at 35% 35%, #fff, #8fd3ff); box-shadow: 0 0 24px #8fd3ff; rotate: 45deg; z-index: 2; pointer-events: none; animation: fall 7s cubic-bezier(.45, 0, .9, .6) forwards; }
+@keyframes fall { 0% { top: 0; scale: .3; } 25% { top: 4%; scale: 1.1; } 100% { top: 50%; scale: .8; } }
+.bloom-ripple { position: absolute; top: 50%; left: 50%; width: 140px; height: 140px; margin: -70px; border: 2px solid #8fd3ff; border-radius: 50%; opacity: 0; pointer-events: none; animation: ripple .8s 6.3s ease-out; }
+@keyframes ripple { from { scale: .1; opacity: 1; } to { scale: 1.6; opacity: 0; } }
+.bloom-panel, .bloom-section { padding: 24px; border: 1px solid #f2cf9640; border-radius: 22px; background: #2a0d24cc; }
+.bloom-section { max-width: 800px; margin: 24px auto; }
+.bloom-page h2 { margin: 0 0 16px; font: 300 28px 'Fraunces', serif; }
+.bloom-page button { padding: 11px 20px; border: 1px solid #f6e0e855; border-radius: 999px; background: #ffffff12; color: #f6eaee; font: inherit; cursor: pointer; }
+.bloom-page button:disabled { opacity: .5; cursor: default; }
+.bloom-page button.main { background: #b82542; }
+.bloom-row, .bloom-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.bloom-page .bloom-bar button { padding: 8px 11px; }
+.bloom-page .bloom-bar button.on { border-color: #f2cf96; box-shadow: 0 0 14px #f2cf96; }
+.bloom-message { min-height: 3em; font: 28px/1.35 'Caveat', cursive; }
+.bloom-panel label { display: block; margin-top: 18px; font-size: 13px; }
+.bloom-panel textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 10px; border-radius: 12px; border: 1px solid #f6e0e855; background: #ffffff0f; color: #fff; font: 20px 'Caveat', cursive; }
+.bloom-page .bloom-reset { margin-top: 18px; font-size: 11px; opacity: .7; }
+.bloom-gifts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.bloom-page .bloom-gifts button { display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 16px; }
+.bloom-gifts span { font-size: 32px; }
+.bloom-days { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+.bloom-days span { padding: 8px 0; border: 1px dashed #f2cf9655; border-radius: 10px; font-size: 12px; }
+.bloom-days span.done { background: #9e1e38; border-style: solid; }
+.bloom-modal { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: #12040fd9; }
+.bloom-modal > div { max-width: 420px; max-height: 90vh; overflow: auto; padding: 32px; border: 2px solid #f2cf96; border-radius: 24px; background: #3b1237; box-shadow: 0 0 60px #f2cf9655; }
+.bloom-modal span { font-size: 64px; }
+.bloom-modal p { font: 24px/1.35 'Caveat', cursive; }
+.bloom-modal button { margin: 6px; }
+@media (max-width: 800px) {
+  .bloom-main { grid-template-columns: 1fr; }
+  .bloom-stage { height: 52vh; }
+  .bloom-gifts { grid-template-columns: 1fr 1fr; }
+  .bloom-days { grid-template-columns: repeat(5, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .bloom-drop, .bloom-ripple { display: none; } }
+
+/* Four-plant garden */
+.bloom-main { grid-template-columns: 1fr; max-width: 1100px; }
+.bloom-stage { height: min(68vh, 620px); cursor: default; }
+.bloom-panel { width: 100%; max-width: 700px; margin: 0 auto; box-sizing: border-box; }
+.bloom-gifts { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 800px) {
+  .bloom-stage { height: 72vh; }
+  .bloom-gifts { grid-template-columns: 1fr 1fr; }
+}
+
+/* Evening hibiscus garden */
+.bloom-stage { height: min(68vh, 620px); overflow: hidden; border-radius: 26px; border: 1px solid #f2cf9640;
+  background: linear-gradient(#2b1a3f 0%, #7a3d5c 42%, #c4806a 62%, #56673a 78%, #2c3d22 100%); box-shadow: 0 24px 60px #0008; }
+.bloom-stage canvas { filter: saturate(1.08) contrast(1.05); }
+@media (max-width: 800px) { .bloom-stage { height: 46vh; } }
+
+/* Soft twilight page with an open, full-width garden */
+.bloom-page { background: radial-gradient(1.5px 1.5px at 20% 30%, #fff9, transparent) 0 0 / 260px 220px,
+  radial-gradient(1px 1px at 70% 60%, #fff7, transparent) 0 0 / 180px 190px,
+  linear-gradient(#1c1236 0%, #4a2352 30%, #8a4865 55%, #3b1c3c 100%); }
+.bloom-main { max-width: none; }
+.bloom-stage { height: min(75vh, 680px); margin: 0 -6.5vw; border: 0; border-radius: 0; box-shadow: none; touch-action: pan-y;
+  background: radial-gradient(ellipse at 50% 55%, #ffc9a066, transparent 60%), linear-gradient(transparent 55%, #4d6138aa 82%, #26361f 92%, transparent); }
+.bloom-stage canvas { touch-action: pan-y !important; }
+.bloom-panel, .bloom-section { background: #2a1030b3; backdrop-filter: blur(10px); }
+@media (max-width: 800px) { .bloom-stage { height: 48vh; } }

@@ -1,0 +1,234 @@
+.ar-register {
+  --ink: #fff0f3;
+  --soft: #d9bdce;
+  --lilac: #e8c6ed;
+  --rose: #e58da5;
+
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem 1.5rem 3rem;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 45%, #46203f 0%, #241329 48%, #100b19 100%);
+  isolation: isolate;
+}
+
+.ar-register .dc-garden {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ar-nav {
+  position: absolute;
+  top: 2rem;
+  left: clamp(1.5rem, 5vw, 5rem);
+  right: clamp(1.5rem, 5vw, 5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+}
+
+.ar-logo {
+  color: var(--ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 350;
+  letter-spacing: .28em;
+  text-decoration: none;
+}
+
+.ar-logo span {
+  color: var(--rose);
+}
+
+.ar-home {
+  color: var(--soft);
+  font-size: .9rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 5px;
+  transition: border-color .3s, color .3s;
+}
+
+.ar-home:hover {
+  color: white;
+  border-color: var(--lilac);
+}
+
+.ar-register-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 440px);
+  padding: 3rem 3rem 2.5rem;
+  border: 1px solid rgba(244, 204, 230, .2);
+  border-radius: 3px;
+  background: rgba(24, 12, 29, .72);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 90px rgba(0, 0, 0, .28);
+  animation: ar-appear .9s ease both;
+}
+
+.ar-eyebrow {
+  margin: 0 0 1.4rem;
+  color: #e5a6bd;
+  font-size: .68rem;
+  letter-spacing: .24em;
+  text-align: center;
+}
+
+.ar-register-card h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.3rem, 6vw, 3.1rem);
+  font-weight: 350;
+  line-height: 1.12;
+  text-align: center;
+}
+
+.ar-register-card h1 em {
+  color: var(--lilac);
+  font-weight: 350;
+}
+
+.ar-intro {
+  max-width: 300px;
+  margin: 1.2rem auto 2rem;
+  color: var(--soft);
+  font-size: .9rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.ar-register-card form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.ar-register-card form label {
+  display: grid;
+  gap: .55rem;
+  color: #f0dce8;
+  font-size: .82rem;
+}
+
+.ar-register-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .95rem 1rem;
+  border: 1px solid rgba(235, 194, 222, .2);
+  border-radius: 2px;
+  outline: none;
+  background: rgba(255, 255, 255, .045);
+  color: white;
+  font: inherit;
+  font-size: .9rem;
+  transition: border-color .3s, background .3s, box-shadow .3s;
+}
+
+.ar-register-card input::placeholder {
+  color: rgba(226, 202, 219, .45);
+}
+
+.ar-register-card input:focus {
+  border-color: var(--lilac);
+  background: rgba(255, 255, 255, .075);
+  box-shadow: 0 0 0 3px rgba(229, 195, 236, .08);
+}
+
+.ar-register-card form button {
+  width: 100%;
+  margin-top: .5rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(110deg, #f1dce7, #dfb9df);
+  color: #30172f;
+  font: 500 .9rem 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: transform .3s, box-shadow .3s, opacity .3s;
+}
+
+.ar-register-card form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(225, 174, 217, .2);
+}
+
+.ar-register-card form button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.ar-message {
+  margin: 1rem 0 0;
+  color: #f2c4d4;
+  font-size: .82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.ar-login {
+  margin: 1.7rem 0 0;
+  color: var(--soft);
+  font-size: .83rem;
+  text-align: center;
+}
+
+.ar-login a {
+  color: var(--lilac);
+  text-decoration: none;
+}
+
+.ar-login a:hover {
+  text-decoration: underline;
+}
+
+.ar-privacy {
+  margin: 2rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(235, 194, 222, .13);
+  color: rgba(226, 202, 219, .55);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: .9rem;
+  font-style: italic;
+  text-align: center;
+}
+
+@keyframes ar-appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .ar-register {
+    padding: 6rem 1rem 2rem;
+  }
+
+  .ar-register-card {
+    padding: 2.3rem 1.5rem;
+  }
+
+  .ar-nav {
+    top: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-register-card {
+    animation: none;
+  }
+}
