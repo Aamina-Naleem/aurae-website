@@ -87,6 +87,46 @@ body{margin:0;background:#0e0713}
   .aurae-world .hb-moon{left:50%;top:70%}
   .aurae-world .hb-panel{left:1rem;right:1rem;bottom:1rem}
 }
+
+/* ---------- Polish ---------- */
+.aurae-world ::selection{background:rgba(232,56,95,.45);color:#fff}
+
+/* Soft shade behind the words and the bottom corner */
+.aurae-world::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(14,7,19,.7),rgba(14,7,19,.25) 35%,transparent 52%),
+    radial-gradient(ellipse 34% 30% at 100% 100%,rgba(14,7,19,.75),transparent),
+    linear-gradient(0deg,rgba(14,7,19,.45),transparent 22%)}
+
+/* Headline fades from lilac to rose to peach */
+.aurae-world .world-hero h1{text-wrap:balance;text-shadow:0 4px 40px rgba(14,7,19,.6)}
+.aurae-world .world-hero h1 span{display:inline-block;padding:0 .08em .12em 0;
+  background:linear-gradient(100deg,#e5c3ec 20%,#ff9db0 65%,#ffc48a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+
+/* Button glows like the heart of the flower */
+.aurae-world .world-cta{box-shadow:0 8px 30px rgba(232,56,95,.22);
+  transition:background .3s,box-shadow .4s,translate .3s}
+.aurae-world .world-cta:hover{translate:0 -2px;
+  box-shadow:0 0 0 6px rgba(255,157,176,.14),0 10px 40px rgba(255,140,90,.45)}
+
+/* Petal controls come alive under the mouse */
+.aurae-world .hb-bar button{transition:scale .25s,filter .25s}
+.aurae-world .hb-bar button:hover{scale:1.3;filter:drop-shadow(0 0 8px #ff6b8b)}
+
+/* One gentle reveal when the page opens */
+.aurae-world .world-hero>*{animation:au-rise 1.1s cubic-bezier(.2,.7,.2,1) backwards}
+.aurae-world .world-hero>p{animation-delay:.25s}
+.aurae-world .world-hero>a{animation-delay:.45s}
+@keyframes au-rise{from{opacity:0;filter:blur(8px)}}
+
+@media(max-width:819px){
+  .aurae-world::after{background:linear-gradient(180deg,rgba(14,7,19,.7),transparent 55%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .aurae-world .world-hero>*{animation:none}
+  .aurae-world .world-cta,.aurae-world .hb-bar button{transition:none}
+}
 `;
 
 function Home() {
