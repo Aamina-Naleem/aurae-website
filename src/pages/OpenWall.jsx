@@ -88,6 +88,127 @@ function Sheet({ label, onClose, children }) {
   );
 }
 
+const COLORS = { Kindness: '#ff8fab', Thoughts: '#c9a7ff', Encouragement: '#ffd27a', Dreams: '#8fd3ff' };
+const NEEDS = [
+  ['A soft hug', 'Kindness'],
+  ['A little push', 'Encouragement'],
+  ['Something to think about', 'Thoughts'],
+  ['Some hope', 'Dreams'],
+];
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+const CSS = `
+.open-wall .wm{position:relative;z-index:2;max-width:70rem;margin:1.5rem auto;padding:0 1rem;text-align:center;color:#f7ecef}
+.open-wall .wm h2{font:italic 350 1.6rem 'Fraunces',serif;margin:0 0 .8rem}
+.open-wall .wm-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-bottom:1rem}
+.open-wall .wm-row button{cursor:pointer;padding:.6rem 1.1rem;border-radius:99px;border:1px solid rgba(229,195,236,.5);
+  background:rgba(24,8,24,.7);color:#f7ecef;font:inherit}
+.open-wall .wm-row button:hover,.open-wall .wm-row button[aria-pressed=true]{background:#e5c3ec;color:#2a0d26}
+.open-wall .wm-sky{position:relative;height:28rem;overflow:hidden;border-radius:24px;border:1px solid rgba(229,195,236,.35);
+  background:radial-gradient(ellipse at 50% 110%,#5a2160,#150a26 55%,#070410)}
+.open-wall .wm-sky svg{position:absolute;inset:0;width:100%;height:100%}
+.open-wall .wm-star{position:absolute;width:34px;height:34px;margin:-17px;padding:0;border:0;background:none;cursor:pointer;
+  color:var(--c);font-size:1.4rem;text-shadow:0 0 10px var(--c),0 0 24px var(--c);animation:wm-twinkle 3s ease-in-out infinite}
+.open-wall .wm-star:hover,.open-wall .wm-star:focus-visible{scale:1.8}
+.open-wall .wm-shoot{position:absolute;top:12%;left:-12%;border:0;background:none;cursor:pointer;font-size:2rem;padding:.5rem;
+  animation:wm-shoot 11s linear infinite}
+.open-wall .wm-shoot:hover,.open-wall .wm-shoot:focus-visible{animation-play-state:paused}
+.open-wall .wm-key{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:.7rem;font-size:.9rem}
+@keyframes wm-twinkle{50%{opacity:.55}}
+@keyframes wm-shoot{0%{translate:0 0}45%,100%{translate:min(90rem,125vw) 14rem}}
+@media(prefers-reduced-motion:reduce){.open-wall .wm-star{animation:none}.open-wall .wm-shoot{animation:none;left:2%}}
+`;
+
+function WallMagic({ notes, loved, setLoved, onRead }) {
+  const [view, setView] = useState(null); // 'sky', 'jar' or null
+  const [message, setMessage] = useState('');
+  const ready = useRef(false);
+
+  // Keep thanked notes on this device, so the jar survives a refresh
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('aurae-jar') || '[]');
+      if (saved.length) setLoved(saved);
+    } catch { /* storage is blocked */ }
+  }, [setLoved]);
+
+  useEffect(() => {
+    if (!ready.current) { ready.current = true; return; }
+    try { localStorage.setItem('aurae-jar', JSON.stringify(loved)); } catch { /* storage is blocked */ }
+  }, [loved]);
+
+  const open = (list, empty) => {
+    if (!list.length) return setMessage(empty);
+    setMessage('');
+    onRead(pick(list));
+  };
+
+  const stars = notes.slice(0, 60).map((n, i) => ({
+    ...n,
+    left: 4 + n.x * 86 + ((i * 7) % 6),
+    top: 8 + n.y * 76 + ((i * 11) % 8),
+  }));
+  const jar = notes.filter((n) => loved.includes(n.id));
+
+  return (
+    <section className="wm">
+      <style>{CSS}</style>
+
+      <h2>What do you need tonight?</h2>
+      <div className="wm-row">
+        {NEEDS.map(([label, category]) => (
+          <button key={category}
+            onClick={() => open(notes.filter((n) => n.category === category), 'No note for that yet. Maybe you can leave one.')}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="wm-row">
+        <button aria-pressed={view === 'sky'} onClick={() => setView(view === 'sky' ? null : 'sky')}>✨ Turn notes into stars</button>
+        <button aria-pressed={view === 'jar'} onClick={() => setView(view === 'jar' ? null : 'jar')}>🫙 My keepsake jar ({jar.length})</button>
+      </div>
+      <p role="status">{message}</p>
+
+      {view === 'sky' && (
+        <>
+          <div className="wm-sky">
+            {/* Lines join notes with the same feeling into constellations */}
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              {Object.entries(COLORS).map(([category, color]) => (
+                <polyline key={category} fill="none" stroke={color} strokeOpacity=".35" vectorEffect="non-scaling-stroke"
+                  points={stars.filter((s) => s.category === category).sort((a, b) => a.left - b.left)
+                    .map((s) => `${s.left},${s.top}`).join(' ')} />
+              ))}
+            </svg>
+            {stars.map((s, i) => (
+              <button key={s.id} className="wm-star" aria-label={`Read a ${s.category} note`}
+                style={{ left: `${s.left}%`, top: `${s.top}%`, '--c': COLORS[s.category], animationDelay: `${-(i % 7) * 0.5}s` }}
+                onClick={() => onRead(s)}>✦</button>
+            ))}
+            <button className="wm-shoot" aria-label="Catch the shooting star"
+              onClick={() => open(notes, 'The sky is empty for now.')}>🌠</button>
+          </div>
+          <div className="wm-key">
+            {Object.entries(COLORS).map(([category, color]) => <span key={category} style={{ color }}>✦ {category}</span>)}
+          </div>
+        </>
+      )}
+
+      {view === 'jar' && (
+        <div className="wm-row">
+          {jar.map((n) => (
+            <button key={n.id} onClick={() => onRead(n)}>
+              ✿ {n.message.length > 32 ? `${n.message.slice(0, 32)}…` : n.message}
+            </button>
+          ))}
+          {!jar.length && <p>Your jar is empty. Open a note and tap ❀ to keep it.</p>}
+        </div>
+      )}
+    </section>
+  );
+}
+
 function OpenWall() {
   const [notes, setNotes] = useState(SUPABASE_URL ? [] : SAMPLES);
   const [draft, setDraft] = useState({ message: '', category: 'Thoughts', paper: 0, font: 0, sticker: 0 });
@@ -141,7 +262,7 @@ function OpenWall() {
     });
   }
 
-    async function pin() {
+  async function pin() {
     setBusy(true);
     try {
       if (SUPABASE_URL) {
@@ -202,6 +323,8 @@ function OpenWall() {
       </header>
 
       <p className="wall-count">{notes.length} little {notes.length === 1 ? 'note is' : 'notes are'} glowing on the wall</p>
+
+      <WallMagic notes={notes} loved={loved} setLoved={setLoved} onRead={setReading} />
 
       {placing && (
         <div className="wall-placing">
