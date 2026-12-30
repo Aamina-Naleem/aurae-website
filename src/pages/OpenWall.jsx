@@ -314,7 +314,7 @@ function OpenWall() {
       <Backdrop />
       <nav className="wall-nav">
         <a href="/" className="wall-logo"><b>A</b>UR<b>A</b>E.</a>
-        <a href="/">Back to your world</a>
+        <a href="/discover">Back to your world</a>
       </nav>
 
       <header className="wall-intro">
