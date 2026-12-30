@@ -114,6 +114,11 @@ const CSS = `
   animation:wm-shoot 11s linear infinite}
 .open-wall .wm-shoot:hover,.open-wall .wm-shoot:focus-visible{animation-play-state:paused}
 .open-wall .wm-key{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:.7rem;font-size:.9rem}
+.open-wall .wm-dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;pointer-events:none;animation:wm-twinkle 4s ease-in-out infinite}
+.open-wall .wm-moon{position:absolute;right:8%;top:9%;width:74px;height:74px;border-radius:50%;pointer-events:none;
+  box-shadow:-18px 12px 0 0 #ffe6b8;rotate:-10deg;scale:.8;filter:drop-shadow(0 0 18px #ffc46b)}
+.open-wall .wm-peek{position:absolute;translate:-50% 20px;width:10rem;font:italic .9rem/1.3 'Fraunces',serif;color:#e9d9ef;pointer-events:none}
+.open-wall .wm-invite{position:absolute;left:1rem;right:1rem;bottom:1.2rem;font:italic 1.15rem 'Fraunces',serif;color:#e5c3ec;pointer-events:none}
 @keyframes wm-twinkle{50%{opacity:.55}}
 @keyframes wm-shoot{0%{translate:0 0}45%,100%{translate:min(90rem,125vw) 14rem}}
 @media(prefers-reduced-motion:reduce){.open-wall .wm-star{animation:none}.open-wall .wm-shoot{animation:none;left:2%}}
@@ -173,6 +178,18 @@ function WallMagic({ notes, loved, setLoved, onRead }) {
       {view === 'sky' && (
         <>
           <div className="wm-sky">
+            {Array.from({ length: 90 }, (_, i) => (
+              <i key={i} className="wm-dust" aria-hidden="true"
+                style={{ left: `${(i * 37.7) % 100}%`, top: `${(i * 61.3) % 100}%`, scale: `${0.4 + (i % 4) * 0.25}`, animationDelay: `${-(i % 9) * 0.45}s` }} />
+            ))}
+            <span className="wm-moon" aria-hidden="true" />
+            <p className="wm-invite">Every star is someone’s words. Touch one to read it.</p>
+            {/* A short preview under the first few stars */}
+            {stars.slice(0, 6).map((s) => (
+              <span key={`peek-${s.id}`} className="wm-peek" aria-hidden="true" style={{ left: `${s.left}%`, top: `${s.top}%` }}>
+                {s.message.split(' ').slice(0, 4).join(' ')}…
+              </span>
+            ))}
             {/* Lines join notes with the same feeling into constellations */}
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               {Object.entries(COLORS).map(([category, color]) => (
