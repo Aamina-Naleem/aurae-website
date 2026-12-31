@@ -6,6 +6,44 @@ import { makePetal, canvasTexture, petalPaint, petalRelief, glowPaint, haloPaint
 import './Discover.css';
 import { supabase } from '../lib/supabase';
 
+// Extra styles: quote glow, feedback card, thank you note, and no hard line between sections
+const STYLE = `
+.dc .dc-thought blockquote{color:#ffe3ec;
+  text-shadow:0 0 10px rgba(244,143,177,.6),0 0 30px rgba(232,100,145,.4)}
+
+.dc .dc-close,.dc .dc-motto,.dc .dc-footer{border:0;box-shadow:none}
+.dc .dc-close{background:radial-gradient(ellipse 50% 45% at 50% 50%,rgba(140,35,70,.45),transparent 100%)}
+.dc .dc-motto{background:transparent}
+.dc .dc-close::before,.dc .dc-close::after,.dc .dc-motto::before,.dc .dc-motto::after{background:none;border:0;box-shadow:none}
+
+.dc .dc-feedback{position:relative;z-index:3;box-sizing:border-box;width:min(92%,42rem);margin:4rem auto;
+  padding:clamp(1.5rem,5vw,3rem);border-radius:28px;border:1px solid #f4b6c8;color:#3a0f2c;text-align:left;
+  background:linear-gradient(160deg,#fff7f8,#fbdde6 60%,#ecd9f4);
+  box-shadow:0 0 50px rgba(244,143,177,.35)}
+.dc .dc-feedback h2,.dc .dc-feedback h3,.dc .dc-feedback p,.dc .dc-feedback label,
+.dc .dc-feedback legend,.dc .dc-feedback output{color:#3a0f2c;text-shadow:none;opacity:1}
+.dc .dc-feedback h2,.dc .dc-feedback h3{text-align:center;margin:0 0 .75rem}
+.dc .dc-feedback > p{text-align:center;margin:0 auto 1.75rem}
+.dc .dc-feedback form{display:grid;gap:1.25rem;width:100%;margin:0}
+.dc .dc-feedback form > label{display:grid;gap:.5rem;font-size:1rem;font-weight:500}
+.dc .dc-feedback textarea{box-sizing:border-box;width:100%;padding:.8rem 1rem;border-radius:14px;
+  border:1px solid #c98aa3;background:#fff;color:#2a0d26;font:inherit;font-weight:400;resize:vertical}
+.dc .dc-feedback textarea:focus{outline:3px solid #b83b6e;outline-offset:1px}
+.dc .dc-feedback .dc-rating{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;border:0;margin:0;padding:0}
+.dc .dc-rating legend{width:100%;text-align:center;margin-bottom:.75rem;font-weight:500}
+.dc .dc-rating label{cursor:pointer;font-size:2.1rem;opacity:.75;filter:grayscale(.6);transition:opacity .2s,transform .2s,filter .2s}
+.dc .dc-rating label.is-lit{opacity:1;transform:scale(1.12);filter:drop-shadow(0 0 8px #e8648f)}
+.dc .dc-rating label:focus-within{outline:2px solid #b83b6e;border-radius:8px}
+.dc .dc-rating input{position:absolute;opacity:0;width:1px;height:1px}
+.dc .dc-rating output{width:100%;text-align:center}
+.dc .dc-feedback button{justify-self:center;padding:.9rem 2rem;border:0;border-radius:99px;
+  background:#6d1b47;color:#fff;font:inherit;font-weight:500;cursor:pointer}
+.dc .dc-feedback button:hover{background:#8d2a5c}
+.dc .dc-feedback form p{text-align:center;margin:0}
+.dc .dc-thanks{text-align:center}
+.dc .dc-thanks span{display:block;font-size:3rem;margin-bottom:.75rem;filter:drop-shadow(0 0 12px #e8648f)}
+`;
+
 // Each href must match a route in App.jsx. Use null for pages that are not ready.
 const PLACES = [
   { name: 'The Journal', text: 'A private space for thoughts, memories and reflections.', href: '/journal' },
@@ -195,9 +233,10 @@ function MottoBlooms() {
     geo: [3, 4, 5, 6, 7].map((n) => makePetal(1.6, 0.85, n)),
     stamen: tube(STAMEN, 0.045),
   }), []);
-  const fit = Math.min(viewport.height / 4, viewport.width / 10);
+  // Sized so the top of the middle flower is not cut off
+  const fit = Math.min(viewport.height / 5, viewport.width / 10);
 
-  return [[-0.34, -0.1, 0.72, 0.5], [0, 0.12, 1, 0], [0.34, -0.1, 0.72, -0.5]].map(([x, y, size, turn], n) => (
+  return [[-0.34, -0.1, 0.72, 0.5], [0, 0.04, 1, 0], [0.34, -0.1, 0.72, -0.5]].map(([x, y, size, turn], n) => (
     <group key={n} position={[x * viewport.width, y * viewport.height, 0]} rotation={[-0.55, turn, n * 0.7]} scale={size * fit}>
       {a.geo.map((geo, i) => (
         <group key={i} rotation={[0, 0, i * 1.257]}>
@@ -249,6 +288,7 @@ function Letter() {
 function Feedback() {
   const [status, setStatus] = useState('');
   const [rating, setRating] = useState(0);
+  const [sent, setSent] = useState(false);
 
   // Saves the feedback in the Supabase "feedback" table
   const send = async (e) => {
@@ -259,10 +299,21 @@ function Feedback() {
     setStatus('Sending…');
     const { error } = await supabase.from('feedback').insert({ ...data, rating: data.rating ? Number(data.rating) : null });
     if (error) return setStatus('That didn’t send. Your words are still here, so please try again.');
-    form.reset();
     setRating(0);
-    setStatus('Thank you. Your thoughts are on their way.');
+    setStatus('');
+    setSent(true);
   };
+
+  if (sent) {
+    return (
+      <section className="dc-feedback dc-thanks" role="status">
+        <span aria-hidden="true">🌺</span>
+        <h3>Thank you</h3>
+        <p>Your thoughts have reached me. They will help AURAE grow.</p>
+        <button type="button" onClick={() => setSent(false)}>Write another note</button>
+      </section>
+    );
+  }
 
   return (
     <section className="dc-feedback">
@@ -281,9 +332,9 @@ function Feedback() {
           <output>{RATINGS[rating - 1] || 'Tap a hibiscus'}</output>
         </fieldset>
         {QUESTIONS.map(([name, label]) => (
-          <label key={name}>{label}<textarea name={name} rows="2" maxLength="1000" /></label>
+          <label key={name}>{label}<textarea name={name} rows="3" maxLength="1000" /></label>
         ))}
-        <button className="dc-button" disabled={status === 'Sending…'}>Send my thoughts ↗</button>
+        <button disabled={status === 'Sending…'}>Send my thoughts ↗</button>
         <p role="status">{status}</p>
       </form>
     </section>
@@ -323,8 +374,15 @@ function Discover() {
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
   useEffect(() => () => { document.body.style.cursor = 'auto'; }, []);
 
+  // Scrolls up to "Explore your inner world" on this page
+  const goExplore = (e) => {
+    e.preventDefault();
+    document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <main className="dc">
+      <style>{STYLE}</style>
       <Backdrop />
       <div className="dc-fall" aria-hidden="true">
         {FALLING.map(([left, size, time, delay]) => (
@@ -340,7 +398,7 @@ function Discover() {
         <div>
           <h1>There’s a whole world waiting <em>within you.</em></h1>
           <p>Explore little moments of inspiration, discover new perspectives and find beauty in the things you might have overlooked.</p>
-          <a className="dc-button" href="#explore">Explore your inner world</a>
+          <a className="dc-button" href="#explore" onClick={goExplore}>Explore your inner world</a>
         </div>
         <div className="dc-stage" aria-hidden="true"><Scene /></div>
       </header>
@@ -376,7 +434,7 @@ function Discover() {
 
       <section className="dc-close">
         <h2>Your world. Your pace. <em>Your story.</em></h2>
-        <a className="dc-button" href="/#sanctuary">Enter your Sanctuary ↗</a>
+        <a className="dc-button" href="#explore" onClick={goExplore}>Enter your Sanctuary ↗</a>
       </section>
 
       <section className="dc-motto">
