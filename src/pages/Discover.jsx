@@ -16,32 +16,42 @@ const STYLE = `
 .dc .dc-motto{background:transparent}
 .dc .dc-close::before,.dc .dc-close::after,.dc .dc-motto::before,.dc .dc-motto::after{background:none;border:0;box-shadow:none}
 
-.dc .dc-feedback{position:relative;z-index:3;box-sizing:border-box;width:min(92%,42rem);margin:4rem auto;
-  padding:clamp(1.5rem,5vw,3rem);border-radius:28px;border:1px solid #f4b6c8;color:#3a0f2c;text-align:left;
-  background:linear-gradient(160deg,#fff7f8,#fbdde6 60%,#ecd9f4);
-  box-shadow:0 0 50px rgba(244,143,177,.35)}
-.dc .dc-feedback h2,.dc .dc-feedback h3,.dc .dc-feedback p,.dc .dc-feedback label,
-.dc .dc-feedback legend,.dc .dc-feedback output{color:#3a0f2c;text-shadow:none;opacity:1}
-.dc .dc-feedback h2,.dc .dc-feedback h3{text-align:center;margin:0 0 .75rem}
-.dc .dc-feedback > p{text-align:center;margin:0 auto 1.75rem}
-.dc .dc-feedback form{display:grid;gap:1.25rem;width:100%;margin:0}
-.dc .dc-feedback form > label{display:grid;gap:.5rem;font-size:1rem;font-weight:500}
-.dc .dc-feedback textarea{box-sizing:border-box;width:100%;padding:.8rem 1rem;border-radius:14px;
-  border:1px solid #c98aa3;background:#fff;color:#2a0d26;font:inherit;font-weight:400;resize:vertical}
-.dc .dc-feedback textarea:focus{outline:3px solid #b83b6e;outline-offset:1px}
-.dc .dc-feedback .dc-rating{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;border:0;margin:0;padding:0}
-.dc .dc-rating legend{width:100%;text-align:center;margin-bottom:.75rem;font-weight:500}
-.dc .dc-rating label{cursor:pointer;font-size:2.1rem;opacity:.75;filter:grayscale(.6);transition:opacity .2s,transform .2s,filter .2s}
-.dc .dc-rating label.is-lit{opacity:1;transform:scale(1.12);filter:drop-shadow(0 0 8px #e8648f)}
-.dc .dc-rating label:focus-within{outline:2px solid #b83b6e;border-radius:8px}
-.dc .dc-rating input{position:absolute;opacity:0;width:1px;height:1px}
-.dc .dc-rating output{width:100%;text-align:center}
-.dc .dc-feedback button{justify-self:center;padding:.9rem 2rem;border:0;border-radius:99px;
-  background:#6d1b47;color:#fff;font:inherit;font-weight:500;cursor:pointer}
-.dc .dc-feedback button:hover{background:#8d2a5c}
-.dc .dc-feedback form p{text-align:center;margin:0}
-.dc .dc-thanks{text-align:center}
-.dc .dc-thanks span{display:block;font-size:3rem;margin-bottom:.75rem;filter:drop-shadow(0 0 12px #e8648f)}
+/* "within you." light red glow */
+.dc .dc-open h1 em{color:#ffd0d6;
+  text-shadow:0 0 10px rgba(255,105,120,.7),0 0 30px rgba(235,60,90,.5)}
+
+/* Glowing buttons */
+.dc .dc-button,.dc .dc-seal,.dc .dc-feedback button{box-shadow:0 0 18px rgba(255,105,135,.55),0 0 40px rgba(232,56,95,.3)}
+.dc .dc-button:hover,.dc .dc-seal:hover,.dc .dc-feedback button:hover{box-shadow:0 0 24px rgba(255,125,150,.85),0 0 60px rgba(232,56,95,.55)}
+
+/* Less empty space between sections */
+.dc > .dc-thought{padding-block:5rem}
+.dc > .dc-note{padding-block:4rem 1rem}
+.dc > .dc-close{padding-block:5rem}
+
+/* Feedback card in the page's plum colours */
+.dc .dc-feedback{position:relative;z-index:3;box-sizing:border-box;width:min(92%,52rem);margin:2.5rem auto;
+  padding:clamp(1.25rem,3vw,2rem);border-radius:24px;border:1px solid rgba(244,143,177,.3);color:#f8edf0;text-align:center;
+  background:linear-gradient(160deg,rgba(67,19,59,.9),rgba(30,9,33,.94));box-shadow:0 0 45px rgba(232,56,95,.22)}
+.dc .dc-feedback h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 .25rem}
+.dc .dc-feedback h3{margin:0 0 .5rem}
+.dc .dc-feedback > p{color:#cfb5c4;max-width:none;margin:0 auto 1rem}
+.dc .dc-feedback form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:none;margin:0;text-align:left}
+.dc .dc-feedback form > label{display:flex;flex-direction:column;justify-content:space-between;gap:.4rem;font-size:1rem}
+.dc .dc-feedback textarea{margin:0;padding:.6rem .8rem;background:rgba(14,5,18,.7);
+  border:1px solid rgba(244,182,200,.35);color:#f8edf0}
+.dc .dc-feedback textarea:focus{outline:2px solid #f48fb1;outline-offset:1px}
+.dc .dc-feedback .dc-rating,.dc .dc-feedback form > button,.dc .dc-feedback form > p{grid-column:1/-1}
+.dc .dc-rating legend{margin-bottom:.4rem}
+.dc .dc-feedback .dc-rating label{font-size:1.9rem;filter:grayscale(.5) opacity(.65)}
+.dc .dc-feedback .dc-rating label.is-lit{transform:scale(1.12);filter:drop-shadow(0 0 9px #ff6f86)}
+.dc .dc-rating output{font-size:.95rem}
+.dc .dc-feedback button{justify-self:center;padding:.8rem 2rem;border:0;border-radius:99px;
+  background:#b8325f;color:#fff;font:500 1rem 'DM Sans',sans-serif;cursor:pointer;transition:box-shadow .4s}
+.dc .dc-feedback form > p{min-height:0;margin:0;text-align:center}
+.dc .dc-feedback form > p:empty{display:none}
+.dc .dc-thanks span{display:block;font-size:3rem;filter:drop-shadow(0 0 12px #ff6f86)}
+@media(max-width:700px){.dc .dc-feedback form{grid-template-columns:1fr}}
 `;
 
 // Each href must match a route in App.jsx. Use null for pages that are not ready.
@@ -332,7 +342,7 @@ function Feedback() {
           <output>{RATINGS[rating - 1] || 'Tap a hibiscus'}</output>
         </fieldset>
         {QUESTIONS.map(([name, label]) => (
-          <label key={name}>{label}<textarea name={name} rows="3" maxLength="1000" /></label>
+          <label key={name}>{label}<textarea name={name} rows="2" maxLength="1000" /></label>
         ))}
         <button disabled={status === 'Sending…'}>Send my thoughts ↗</button>
         <p role="status">{status}</p>
