@@ -46,11 +46,23 @@ body{margin:0;background:#0e0713}
   margin:0;padding:0;text-align:left;z-index:2}
 .aurae-world .world-hero h1{margin:0;font:350 clamp(2.6rem,4.7vw,5.8rem)/1.04 var(--serif);
   letter-spacing:-.025em;color:var(--ink)}
-.aurae-world .world-hero h1 span{font-style:italic;color:var(--lilac)}
 .aurae-world .world-description{max-width:27rem;margin:1.75rem 0 2rem;font-size:1.05rem;line-height:1.75;color:var(--soft)}
 .aurae-world .world-cta{display:inline-block;margin:0;padding:1rem 1.8rem;border-radius:99px;
   background:var(--ink);color:#2a0d26;font-weight:500;transition:background .3s}
 .aurae-world .world-cta:hover{background:var(--lilac)}
+
+/* "dreams & reality." soft rose glow, brighter when clicked, dips when pressed */
+.aurae-world .dream-glow{background:none;border:0;padding:0;cursor:pointer;
+  font:inherit;font-style:italic;letter-spacing:inherit;color:#f6c1d0;
+  pointer-events:auto;-webkit-tap-highlight-color:transparent;
+  text-shadow:0 0 10px rgba(244,143,177,.55),0 0 28px rgba(232,100,145,.35);
+  transition:color .6s,text-shadow .6s,transform .15s}
+.aurae-world .dream-glow:hover{
+  text-shadow:0 0 12px rgba(244,143,177,.75),0 0 34px rgba(232,100,145,.5)}
+.aurae-world .dream-glow:active{transform:translateY(3px) scale(.98)}
+.aurae-world .dream-glow.is-lit{color:#ffe3ec;
+  text-shadow:0 0 8px #ffb3c9,0 0 24px rgba(244,120,165,.9),
+    0 0 55px rgba(232,80,135,.7),0 0 90px rgba(232,80,135,.4)}
 
 /* Bottom right: petals on top, caption below, with no overlap */
 .aurae-world .world-caption{position:absolute;left:auto;right:var(--edge);bottom:1.5rem;width:auto;margin:0;padding:0;z-index:6}
@@ -91,6 +103,7 @@ body{margin:0;background:#0e0713}
 
 function Home() {
   const [signedIn, setSignedIn] = useState(false);
+  const [glow, setGlow] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
@@ -122,7 +135,14 @@ function Home() {
         <h1>
           Somewhere between
           <br />
-          <span>dreams &amp; reality.</span>
+          <button
+            type="button"
+            className={`dream-glow ${glow ? 'is-lit' : ''}`}
+            onClick={() => setGlow(!glow)}
+            aria-pressed={glow}
+          >
+            dreams &amp; reality.
+          </button>
         </h1>
 
         <p className="world-description">
