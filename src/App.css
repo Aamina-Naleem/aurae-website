@@ -1,12 +1,28 @@
+html,
+body {
+  margin: 0;
+  background-color: #1c0d20;
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+/* pages using .aurae-world get the navy colour */
+html:has(.aurae-world),
+body:has(.aurae-world) {
+  background-color: #17172c;
+}
+
 #root {
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .aurae-world {
   position: relative;
   width: 100%;
   height: 100vh;
+  height: 100lvh;
   min-height: 600px;
   overflow: hidden;
   background: #17172c;
@@ -37,6 +53,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 28px 6%;
+  padding-top: calc(28px + env(safe-area-inset-top, 0px));
 }
 
 .world-logo {
@@ -105,7 +122,7 @@
 
 .world-caption {
   position: absolute;
-  bottom: 28px;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
   left: 6%;
   right: 6%;
   display: flex;
@@ -120,5 +137,9 @@
   .world-hero {
     margin: 15vh 7% 0;
   }
-}
 
+  /* keeps the bottom text above Safari's bar */
+  .world-caption {
+    bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  }
+}

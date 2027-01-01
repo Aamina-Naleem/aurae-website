@@ -44,3 +44,17 @@ a {
   background: #b9a6c9;
   color: #292b35;
 }
+
+html,
+body {
+  margin: 0;
+  background-color: #1c0d20;
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+/* pages using .aurae-world get the navy colour */
+html:has(.aurae-world),
+body:has(.aurae-world) {
+  background-color: #17172c;
+}
