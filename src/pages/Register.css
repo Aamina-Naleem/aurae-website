@@ -232,3 +232,32 @@
     animation: none;
   }
 }
+
+.ar-register .ar-password {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.ar-register .ar-password input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 48px;
+}
+
+.ar-register .ar-password button.ar-eye {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #d9b9e7;
+  cursor: pointer;
+}

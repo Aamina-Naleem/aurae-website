@@ -11,6 +11,7 @@ function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [done, setDone] = useState(null); // set after a successful registration
@@ -100,8 +101,21 @@ function Register() {
             </label>
             <label>
               Password
-              <input type="password" autoComplete="new-password" placeholder="At least 8 characters" value={password}
-                onChange={(e) => setPassword(e.target.value)} minLength={8} required />
+              <span className="ar-password">
+                <input type={showPassword ? 'text' : 'password'} autoComplete="new-password"
+                  placeholder="At least 8 characters" value={password}
+                  onChange={(e) => setPassword(e.target.value)} minLength={8} required />
+                <button type="button" className="ar-eye"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                    {showPassword && <path d="M4 4l16 16" />}
+                  </svg>
+                </button>
+              </span>
             </label>
             <button type="submit" disabled={loading}>
               {loading ? 'Creating your space...' : 'Create my account'}
